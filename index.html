@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Quiz</title>
+
+<style>
+body{
+    background: linear-gradient(135deg,#111,#222);
+    color:white;
+    font-family:Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.card{
+    background:#1e1e1e;
+    padding:40px;
+    border-radius:20px;
+    width:500px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(0,0,0,0.5);
+}
+
+button{
+    width:100%;
+    margin-top:10px;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#5865F2;
+    color:white;
+    cursor:pointer;
+    transition:0.2s;
+    font-size:16px;
+}
+
+button:hover{
+    transform:scale(1.02);
+    background:#4752c4;
+}
+
+h1{
+    margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="tela">
+
+    <!-- CAPA -->
+    <div id="capa">
+        <h1>📘 Provinha de Potenciação</h1>
+        <p>pelos guris do nono ano 😎</p>
+        <button onclick="comecar()">Começar</button>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="quiz" style="display:none;">
+        <h1 id="pergunta"></h1>
+        <div id="opcoes"></div>
+    </div>
+
+</div>
+
+<script>
+
+const questoes = [
+
+{
+    pergunta: "Quanto é 2³",
+    opcoes: ["4", "8", "9", "6"],
+    correta: 1
+},
+
+{
+    pergunta: "Quanto é 42.231^0",
+    opcoes: ["84.462", "84", "1", "8,4"],
+    correta: 2
+},
+
+{
+    pergunta: "Quanto 3¹",
+    opcoes: ["3", "9", "6", "0"],
+    correta: 0
+},
+
+{
+    pergunta: "quanto é 4³",
+    opcoes: ["128", "32", "16", "64"],
+    correta: 3
+},
+
+{
+    pergunta: "Resolva (4²)¹",
+    opcoes: ["32", "4²", "16", "4³"],
+    correta: 2
+},
+
+{
+    pergunta: "Simplifique (4²)¹",
+    opcoes: ["32", "4²", "16", "4³"],
+    correta: 1
+},
+
+{
+    pergunta: "Quantas vezes o número 2 se multiplica em 2³?",
+    opcoes: ["2", "8", "3", "6"],
+    correta: 2
+},
+
+{
+    pergunta: "10^6=",
+    opcoes: ["1000", "6000", "10000000", "1000000"],
+    correta: 3
+},
+
+{
+    pergunta: "Quanto é 2^10?",
+    opcoes: ["512", "1024", "2048", "4096"],
+    correta: 1
+},
+
+{
+    pergunta: "(Bônus) Qual é a operação inversa da potenciação?",
+    opcoes: ["Multiplicação", "Divisão", "Subtração", "Radiciação"],
+    correta: 3
+}
+
+]
+
+let atual = 0
+let pontos = 0
+
+function comecar(){
+    document.getElementById("capa").style.display = "none"
+    document.getElementById("quiz").style.display = "block"
+    carregarQuestao()
+}
+
+function carregarQuestao(){
+
+    const pergunta = document.getElementById("pergunta")
+    const opcoes = document.getElementById("opcoes")
+
+    pergunta.innerText = questoes[atual].pergunta
+
+    opcoes.innerHTML = ""
+
+    questoes[atual].opcoes.forEach((opcao, index)=>{
+
+        opcoes.innerHTML += `
+        <button onclick="responder(${index})">
+            ${opcao}
+        </button>
+        `
+    })
+}
+
+function responder(opcao){
+
+    if(opcao == questoes[atual].correta){
+        pontos++
+    }
+
+    atual++
+
+    if(atual < questoes.length){
+        carregarQuestao()
+    }else{
+
+        let nota = (pontos / questoes.length) * 10
+
+        document.querySelector(".card").innerHTML = `
+            <h1>Quiz Finalizado 🎉</h1>
+            <h2>Você acertou ${pontos} de ${questoes.length}</h2>
+            <h1>Nota: ${nota.toFixed(1)}</h1>
+        `
+    }
+}
+
+</script>
+
+</body>
+</html>
